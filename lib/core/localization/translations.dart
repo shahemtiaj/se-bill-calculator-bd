@@ -225,8 +225,8 @@ class Translations {
       AppLanguage.english: 'Meter Rent',
     },
     'meter_rent_auto': {
-      AppLanguage.bangla: 'ফেজ অনুযায়ী নিজে থেকে',
-      AppLanguage.english: 'Auto (Default)',
+      AppLanguage.bangla: 'নিজে থেকে (মিটার ও কোম্পানি অনুযায়ী)',
+      AppLanguage.english: 'Auto (by meter and company)',
     },
     'meter_rent_zero': {
       AppLanguage.bangla: '৳০ (মিটার নিজের কেনা)',

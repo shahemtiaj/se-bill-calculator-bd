@@ -219,9 +219,7 @@ class ElectricityBillCalculator {
     final double meterRent;
     switch (input.meterRentOption) {
       case MeterRentOption.auto:
-        meterRent = input.meterPhase == MeterPhase.singlePhase
-            ? plan.meterRentRules.singlePhaseDefault
-            : plan.meterRentRules.threePhaseDefault;
+        meterRent = autoMeterRent(input);
         break;
       case MeterRentOption.zero:
         meterRent = 0.0;
@@ -382,6 +380,23 @@ class ElectricityBillCalculator {
   }
 
   /// Formats a rate for notes: 18.43 -> "18.43", 90.0 -> "90". Bangla digits when [bn].
+  /// Palli Bidyut Samity postpaid bills charge ৳10 a month for a
+  /// single-phase meter owned by the samity (see real LT-A PBS bills from
+  /// 2026), not the ৳40 that prepaid and city-company meters carry.
+  static const double pbsPostpaidSinglePhaseMeterRent = 10.0;
+
+  /// Meter rent used when the user leaves it on "auto".
+  static double autoMeterRent(BillCalculationInput input) {
+    final plan = input.tariffPlan;
+    if (input.meterPhase != MeterPhase.singlePhase) {
+      return plan.meterRentRules.threePhaseDefault;
+    }
+    if (input.distributor?.id == 'breb' && input.billingType == BillingType.postpaid) {
+      return pbsPostpaidSinglePhaseMeterRent;
+    }
+    return plan.meterRentRules.singlePhaseDefault;
+  }
+
   static String _bnDigits(String text) {
     const digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
     return text.replaceAllMapped(RegExp(r'[0-9]'), (m) => digits[int.parse(m[0]!)]);
