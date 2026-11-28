@@ -1,0 +1,8 @@
+# Example key.properties for Google Play App Signing upload key
+# Copy this file to "key.properties" inside the android/ directory and fill in your values.
+# IMPORTANT: Never commit your actual key.properties or keystore file to version control.
+#
+# storePassword=YOUR_KEYSTORE_PASSWORD
+# keyPassword=YOUR_KEY_PASSWORD
+# keyAlias=upload
+# storeFile=../upload-keystore.jks

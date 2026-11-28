@@ -1,0 +1,55 @@
+SE Bill Calculator BD is an independent utility app. It does not represent or act on behalf of the Government of Bangladesh, Power Division, Bangladesh Energy Regulatory Commission (BERC), DESCO, DPDC, BPDB, BREB/Palli Bidyut, NESCO, WZPDCL, or any other government or electricity distribution entity.
+
+Electricity tariff information used in this app is prepared based on relevant public information published by government and regulatory authorities. To verify the original information, please refer to the official sources below:
+
+Official Government Source — Power Division:
+https://powerdivision.gov.bd/pages/static-pages/694032a035ce18e1c055f992
+
+Bangladesh Energy Regulatory Commission (BERC) — Official Notices:
+https://berc.org.bd/pages/notices
+
+BERC Retail Electricity Tariff Gazette Notice:
+https://berc.org.bd/pages/notices/%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%87%E0%A6%B0-%E0%A6%96%E0%A7%81%E0%A6%9A%E0%A6%B0%E0%A6%BE-%E0%A6%AE%E0%A7%82%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%B9%E0%A6%BE%E0%A6%B0-%E0%A6%B8%E0%A6%82%E0%A6%B6%E0%A7%8B%E0%A6%A7%E0%A6%A8-%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF-y9pupl-6a21604d265639b451fd0775
+
+About SE Bill Calculator BD:
+Understanding your estimated Bangladesh electricity bill is simple and transparent with SE Bill Calculator BD. Enter your monthly units or meter readings to view an itemized cost estimate according to published tariff structures for residential, commercial, and agricultural connections.
+
+Key Features:
+• Residential electricity bill calculator (LT-A)
+• Commercial and office bill calculator (LT-E)
+• Irrigation & agricultural pump calculator (LT-B)
+• Prepaid meter recharge estimator
+• Calculate by total units or meter readings
+• Clear slab-by-slab breakdown showing unit rates & subtotals
+• Lifeline slab calculation (0–50 units vs regular slabs)
+• Sanctioned load demand charge and 5% VAT itemization
+• Local bill history to track and compare monthly bills
+• Home appliance power consumption & unit estimator
+• One-tap copy and share calculation summaries
+• 100% offline functionality with zero internet required
+
+Residential Bill Calculator (LT-A):
+Calculates progressive tiers automatically. For consumption up to 50 units, the subsidized lifeline rate applies. For usage above 50 units, the app computes standard tier slabs (0–75, 76–200, 201–300, 301–400, 401–600, 601+) and itemizes energy cost in each bracket.
+
+Commercial & Office Calculator (LT-E):
+Designed for shops, businesses, and offices. Supports both uniform flat rates and Time-of-Use (Peak / Off-Peak) calculations.
+
+Irrigation & Agricultural Pump (LT-B):
+Estimates pumping power costs for farmers under designated agricultural rates.
+
+Prepaid Recharge Estimator:
+Estimates net energy balance loaded onto your digital prepaid meter after automatic monthly deductions for demand charges, meter rent, 5% VAT, and the 0.5% prepaid rebate.
+
+Privacy & Offline Security:
+• No account creation or login required
+• Operates completely offline on your smartphone
+• Zero tracking; your records remain stored exclusively on your device
+
+Tariff Updates:
+Whenever regulatory authorities or the Power Division publish revised tariff orders, the app's tariff configuration is promptly updated.
+
+Important Disclaimer:
+SE Bill Calculator BD is an independent utility estimation tool. It is not an official app of any government entity or electricity distribution company (including DESCO, DPDC, BPDB, BREB/Palli Bidyut, NESCO, or WZPDCL). Official bills may differ due to minimum charges, sanctioned load adjustments, power factor penalties, late surcharges, rebates, or arrears.
+
+Built with ❤️ by Shah Emtiaj
+© 2026 Shah Emtiaj

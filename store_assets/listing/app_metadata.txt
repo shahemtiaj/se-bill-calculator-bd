@@ -1,0 +1,72 @@
+==================================================
+SE BILL CALCULATOR BD - PLAY STORE METADATA
+==================================================
+
+App Name:
+SE Bill Calculator BD
+
+Package Name / Application ID:
+com.se.billcalculatorbd
+
+Version:
+1.2.0+4 (versionName: 1.2.0, versionCode: 4)
+
+Default Language:
+Bengali (Bangladesh) - bn-BD
+
+Secondary Language:
+English (United States) - en-US
+
+Category:
+Tools (Application > Tools)
+
+Tags / Keywords:
+Utility, Electricity Bill, Calculator, Energy, Bangladesh
+
+Content Rating:
+Everyone (PEGI 3, USK 0, ESRB Everyone)
+- No violence, vulgarity, gambling, or adult themes
+- No user interaction / user generated content
+- No location sharing
+
+Target Audience:
+18 and over (General Audience / Household Utility)
+- Not directed primarily to children under 13
+
+Government Apps Declaration (CRITICAL):
+- Does your app represent or act on behalf of a government entity?
+  -> Select: "No"
+- Explanation: SE Bill Calculator BD is an independent utility application developed by Shah Emtiaj. It is not affiliated with, endorsed by, or acting on behalf of the Government of Bangladesh, Power Division, BERC, or any electricity distribution entity.
+- Regulatory Data Sources: Publicly available tariff notices issued by Ministry of Power Division and Bangladesh Energy Regulatory Commission (BERC).
+  * Official Government Source — Power Division: https://powerdivision.gov.bd/pages/static-pages/694032a035ce18e1c055f992
+  * BERC Official Notices Archive: https://berc.org.bd/pages/notices
+  * Retail Electricity Tariff Notice: https://berc.org.bd/pages/notices/%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A7%81%E0%A6%A4%E0%A7%87%E0%A6%B0-%E0%A6%96%E0%A7%81%E0%A6%9A%E0%A6%B0%E0%A6%BE-%E0%A6%AE%E0%A7%82%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%B9%E0%A6%BE%E0%A6%B0-%E0%A6%B8%E0%A6%82%E0%A6%B6%E0%A7%8B%E0%A6%A7%E0%A6%A8-%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF-y9pupl-6a21604d265639b451fd0775
+  * BERC Official Website: https://berc.org.bd/
+
+Contains Ads:
+No ("My app does not contain ads")
+
+Financial Features:
+None ("My app doesn't provide any financial features")
+- Independent utility calculation tool only
+- No banking, loans, payment processing, investment, or money transfers
+
+App Access:
+All functionality is available without credentials or special access.
+- No login required
+- No account registration
+- No password / 2FA required
+
+Data Safety:
+- Data Collected: None
+- Data Shared: None
+- Ephemeral Data Processing: None transferred over internet
+- Local Storage: SharedPreferences used strictly on-device for bill history & preferences
+
+Developer Contact Information (Placeholders for Google Play Console):
+- Developer Name: Shah Emtiaj
+- Support Email: shahemtiajahmed@gmail.com
+- Developer Website: https://shahemtiaj.com/
+- Privacy Policy URL: https://sebillcalculator.blogspot.com/p/privacy-policy-se-bill-calculator-bd.html
+- Copyright: © 2026 Shah Emtiaj
+- Developer Credit: Built with ❤️ by Shah Emtiaj
