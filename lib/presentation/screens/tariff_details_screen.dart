@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/constants/app_colors.dart';
 import '../../core/localization/app_locale.dart';
 import '../../core/utils/url_launcher_helper.dart';
@@ -28,10 +29,7 @@ class TariffDetailsScreen extends StatelessWidget {
               icon: const Icon(Icons.info_outline_rounded),
               tooltip: locale.isBangla ? 'দায়মুক্তি' : 'Disclaimer',
               onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const DisclaimerScreen()),
-                );
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const DisclaimerScreen()));
               },
             ),
           ],
@@ -80,10 +78,7 @@ class TariffDetailsScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF1E293B) : const Color(0xFFEFF6FF),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isDark ? const Color(0xFF3B82F6).withAlpha(80) : const Color(0xFFBFDBFE),
-          width: 1.2,
-        ),
+        border: Border.all(color: isDark ? const Color(0xFF3B82F6).withAlpha(80) : const Color(0xFFBFDBFE), width: 1.2),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,10 +87,7 @@ class TariffDetailsScreen extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withAlpha(25),
-                  shape: BoxShape.circle,
-                ),
+                decoration: BoxDecoration(color: AppColors.primary.withAlpha(25), shape: BoxShape.circle),
                 child: const Icon(Icons.account_balance_rounded, color: AppColors.primary, size: 20),
               ),
               const SizedBox(width: 10),
@@ -104,13 +96,11 @@ class TariffDetailsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      locale.isBangla ? 'রেটের সরকারি উৎস' : 'Government Tariff Sources',
+                      locale.isBangla ? 'রেটের সরকারি উৎস' : 'Official rate sources',
                       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                     ),
                     Text(
-                      locale.isBangla
-                          ? 'বিদ্যুৎ বিভাগ ও বিইআরসি (BERC)'
-                          : 'Power Division & BERC, Bangladesh',
+                      locale.isBangla ? 'বিদ্যুৎ বিভাগ ও বিইআরসি (BERC)' : 'Power Division & BERC, Bangladesh',
                       style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.primary),
                     ),
                   ],
@@ -122,7 +112,7 @@ class TariffDetailsScreen extends StatelessWidget {
           Text(
             locale.isBangla
                 ? 'এই অ্যাপের রেটগুলো সরকার ও বিইআরসির প্রকাশ করা তথ্য থেকে নেওয়া। অ্যাপটি স্বাধীনভাবে বানানো, সরকারি নয়।'
-                : 'Tariff data is prepared from published government & regulatory notices. This is an independent calculation tool.',
+                : 'Rates are taken from published government and BERC notices. This is an independent app.',
             style: TextStyle(
               fontSize: 11.5,
               height: 1.4,
@@ -198,27 +188,22 @@ class TariffDetailsScreen extends StatelessWidget {
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF064E3B).withAlpha(40) : const Color(0xFFECFDF5),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: isDark ? AppColors.success.withAlpha(80) : const Color(0xFFA7F3D0),
-              width: 1.2,
-            ),
+            border: Border.all(color: isDark ? AppColors.success.withAlpha(80) : const Color(0xFFA7F3D0), width: 1.2),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      const Icon(Icons.verified_rounded, color: AppColors.success, size: 20),
-                      const SizedBox(width: 8),
-                      Text(
-                        locale.isBangla ? 'লাইফলাইন রেট (০–৫০ ইউনিট)' : 'Special Lifeline Slab (0–50)',
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.success),
-                      ),
-                    ],
+                  const Icon(Icons.verified_rounded, color: AppColors.success, size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      locale.isBangla ? 'লাইফলাইন রেট (০–৫০ ইউনিট)' : 'Lifeline rate (0–50 units)',
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.success),
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
                     '${locale.formatRate(plan.lifelineSlab?.rate ?? 0)} / ${locale.tr("units")}',
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.success),
@@ -254,15 +239,20 @@ class TariffDetailsScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      locale.isBangla ? 'সাধারণ ধাপ (৫০ ইউনিটের বেশি হলে)' : 'Regular Slabs (> 50 units)',
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                    Expanded(
+                      child: Text(
+                        locale.isBangla ? 'সাধারণ ধাপ (৫০ ইউনিটের বেশি হলে)' : 'Regular slabs (over 50 units)',
+                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     Text(
                       locale.isBangla ? 'ধাপে ধাপে' : 'Tiered',
-                      style: TextStyle(fontSize: 12, color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -288,12 +278,12 @@ class TariffDetailsScreen extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          '${slab.label} ${locale.tr("units")}',
+                          '${locale.formatDigits(slab.label)} ${locale.tr("units")}',
                           style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                         ),
                       ),
                       Text(
-                        '৳${slab.rate.toStringAsFixed(2)} / ${locale.tr("units")}',
+                        '${locale.formatRate(slab.rate)} / ${locale.tr("units")}',
                         style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color),
                       ),
                     ],
@@ -336,14 +326,14 @@ class TariffDetailsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                locale.isBangla ? 'বাণিজ্যিক একই রেট (ফ্ল্যাট)' : 'Flat Commercial Rate',
+                locale.isBangla ? 'বাণিজ্যিক একই রেট (ফ্ল্যাট)' : 'Flat commercial rate',
                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(locale.isBangla ? 'প্রতি ইউনিট' : 'Flat Energy Rate'),
+                  Text(locale.isBangla ? 'প্রতি ইউনিট' : 'Flat energy rate'),
                   Text(
                     '${locale.formatRate(plan.timeOfUseRules?.flatRate ?? plan.energyRates.first.rate)} / ${locale.tr("units")}',
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.primary),
@@ -366,7 +356,7 @@ class TariffDetailsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                locale.isBangla ? 'সময় অনুযায়ী রেট (পিক / অফ-পিক)' : 'Time-of-Use (TOU) Rates',
+                locale.isBangla ? 'সময় অনুযায়ী রেট (পিক / অফ-পিক)' : 'Time-of-day rates',
                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 12),
@@ -382,7 +372,10 @@ class TariffDetailsScreen extends StatelessWidget {
                       ),
                       Text(
                         locale.isBangla ? 'দিনের ১৮ ঘণ্টা, কম রেট' : '18-hour lower rate',
-                        style: TextStyle(fontSize: 11, color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                        ),
                       ),
                     ],
                   ),
@@ -405,7 +398,10 @@ class TariffDetailsScreen extends StatelessWidget {
                       ),
                       Text(
                         locale.isBangla ? 'চাহিদা বেশি থাকে বলে ৬ ঘণ্টা বেশি রেট' : '6-hour peak demand rate',
-                        style: TextStyle(fontSize: 11, color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                        ),
                       ),
                     ],
                   ),
@@ -458,7 +454,7 @@ class TariffDetailsScreen extends StatelessWidget {
                       const Icon(Icons.eco_rounded, color: Color(0xFF059669), size: 22),
                       const SizedBox(width: 8),
                       Text(
-                        locale.isBangla ? 'কৃষি ও সেচ পাম্পের রেট' : 'Agricultural Pump Rate',
+                        locale.isBangla ? 'কৃষি ও সেচ পাম্পের রেট' : 'Farm pump rate',
                         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF065F46)),
                       ),
                     ],
@@ -511,10 +507,7 @@ class TariffDetailsScreen extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(8)),
                 child: Text(
                   categoryBadge,
                   style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
@@ -522,13 +515,14 @@ class TariffDetailsScreen extends StatelessWidget {
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.successContainer,
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                decoration: BoxDecoration(color: AppColors.successContainer, borderRadius: BorderRadius.circular(8)),
                 child: Text(
-                  locale.isBangla ? 'জুন ২০২৬ থেকে' : 'June 2026 Cycle',
-                  style: const TextStyle(color: AppColors.onSuccessContainer, fontSize: 11, fontWeight: FontWeight.w700),
+                  locale.isBangla ? 'জুন ২০২৬ থেকে' : 'From June 2026',
+                  style: const TextStyle(
+                    color: AppColors.onSuccessContainer,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],
@@ -536,7 +530,10 @@ class TariffDetailsScreen extends StatelessWidget {
           const SizedBox(height: 10),
           Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text(source, style: TextStyle(fontSize: 11, color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary)),
+          Text(
+            source,
+            style: TextStyle(fontSize: 11, color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
+          ),
           const SizedBox(height: 10),
           const Divider(height: 1),
           const SizedBox(height: 10),
@@ -605,35 +602,47 @@ class TariffDetailsScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            locale.isBangla ? 'অন্যান্য চার্জ ও ভ্যাট' : 'Fixed Charges & VAT',
+            locale.isBangla ? 'অন্যান্য চার্জ ও ভ্যাট' : 'Other charges & VAT',
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(locale.isBangla ? 'ডিমান্ড চার্জ (প্রতি kW)' : 'Demand Charge (per kW)'),
-              Text('৳${demandRate.toStringAsFixed(0)} / মাস', style: const TextStyle(fontWeight: FontWeight.w700)),
-            ],
+          _chargeRow(
+            locale.isBangla ? 'ডিমান্ড চার্জ (প্রতি kW)' : 'Demand charge (per kW)',
+            '${locale.formatRate(demandRate)} / ${locale.isBangla ? 'মাস' : 'month'}',
           ),
           const Divider(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(locale.isBangla ? 'মিটার ভাড়া (সিঙ্গেল ফেজ)' : 'Meter Rent (Single Phase)'),
-              const Text('৳৪০ / মাস', style: TextStyle(fontWeight: FontWeight.w700)),
-            ],
+          _chargeRow(
+            locale.isBangla ? 'মিটার ভাড়া (সিঙ্গেল ফেজ)' : 'Meter rent (single phase)',
+            '${locale.formatRate(40)} / ${locale.isBangla ? 'মাস' : 'month'}',
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              locale.isBangla
+                  ? 'পল্লী বিদ্যুতের পোস্টপেইড মিটারে ${locale.formatRate(10)}, থ্রি ফেজে ${locale.formatRate(250)}'
+                  : 'Palli Bidyut postpaid meter: ${locale.formatRate(10)} · three phase: ${locale.formatRate(250)}',
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.4,
+                color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+              ),
+            ),
           ),
           const Divider(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(locale.isBangla ? 'ভ্যাট' : 'VAT'),
-              const Text('৫%', style: TextStyle(fontWeight: FontWeight.w700)),
-            ],
-          ),
+          _chargeRow(locale.isBangla ? 'ভ্যাট' : 'VAT', locale.formatDigits('5%')),
         ],
       ),
+    );
+  }
+
+  Widget _chargeRow(String label, String value) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: Text(label)),
+        const SizedBox(width: 12),
+        Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
+      ],
     );
   }
 }

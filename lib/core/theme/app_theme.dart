@@ -7,10 +7,15 @@ import 'app_palette.dart';
 class AppTheme {
   AppTheme._();
 
-  /// Bundled in assets/fonts (SIL Open Font License, see assets/fonts/OFL.txt).
-  static const String fontFamily = 'HindSiliguri';
+  /// Poppins for Latin text, Hind Siliguri for Bangla. Both are bundled in
+  /// assets/fonts under the SIL Open Font License (OFL-Poppins.txt, OFL.txt).
+  /// Flutter draws each character with the first font that has it, so Bangla
+  /// letters, Bangla digits and the taka sign fall through to Hind Siliguri.
+  static const String fontFamily = 'Poppins';
+  static const String banglaFontFamily = 'HindSiliguri';
 
-  static const List<String> _fontFamilyFallbacks = [
+  static const List<String> fontFallback = [
+    banglaFontFamily,
     'Noto Sans Bengali',
     'Roboto',
     'sans-serif',
@@ -52,6 +57,7 @@ class AppTheme {
       brightness: brightness,
       colorScheme: scheme,
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFallback,
       scaffoldBackgroundColor: p.bg,
       extensions: [p],
     );
@@ -108,7 +114,7 @@ class AppTheme {
           shape: pill,
           elevation: WidgetStateProperty.all(0),
           textStyle: WidgetStateProperty.all(
-            const TextStyle(fontFamily: fontFamily, fontSize: 16, fontWeight: FontWeight.w700),
+            const TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFallback, fontSize: 16, fontWeight: FontWeight.w700),
           ),
         ),
       ),
@@ -119,14 +125,14 @@ class AppTheme {
           side: BorderSide.none,
           minimumSize: const Size(64, 52),
           shape: const StadiumBorder(),
-          textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: const TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFallback, fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: p.accentInk,
           minimumSize: const Size(44, 44),
-          textStyle: const TextStyle(fontFamily: fontFamily, fontSize: 14, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFallback, fontSize: 14, fontWeight: FontWeight.w600),
         ),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
@@ -173,7 +179,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         scrolledUnderElevation: 0,
-        titleTextStyle: TextStyle(fontFamily: fontFamily, color: p.ink, fontSize: 17, fontWeight: FontWeight.w700),
+        titleTextStyle: TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFallback, color: p.ink, fontSize: 17, fontWeight: FontWeight.w700),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: p.card,
@@ -189,7 +195,7 @@ class AppTheme {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: isDark ? const Color(0xFF2B3650) : const Color(0xFF1E2638),
-        contentTextStyle: const TextStyle(fontFamily: fontFamily, color: Colors.white, fontSize: 14),
+        contentTextStyle: const TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFallback, color: Colors.white, fontSize: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
       listTileTheme: ListTileThemeData(iconColor: p.accentInk),
@@ -202,7 +208,7 @@ class AppTheme {
       return (style ?? const TextStyle()).copyWith(
         color: p.ink,
         fontFamily: fontFamily,
-        fontFamilyFallback: _fontFamilyFallbacks,
+        fontFamilyFallback: fontFallback,
         fontSize: size,
         fontWeight: weight,
         letterSpacing: letterSpacing,

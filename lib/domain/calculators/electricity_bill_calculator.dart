@@ -288,21 +288,21 @@ class ElectricityBillCalculator {
     if (plan.category == TariffCategory.ltA_Residential) {
       if (isLifelineApplied) {
         notes.add(
-          'Lifeline rate (৳${plan.lifelineSlab!.rate}/unit) applies because monthly usage is 50 units or less.',
+          'You used 50 units or less, so the cheaper lifeline rate (৳${_fmt(plan.lifelineSlab!.rate)}/unit) applies.',
         );
         notesBn.add(
           'মাসে ৫০ ইউনিট বা তার কম খরচ হয়েছে, তাই কম দামের লাইফলাইন রেট (৳${_fmt(plan.lifelineSlab!.rate, bn: true)}/ইউনিট) ধরা হয়েছে।',
         );
       } else if (totalUnits > 50) {
         notes.add(
-          'Since monthly usage exceeds 50 units, the lifeline rate does not apply. Normal progressive slabs (starting at ৳${plan.energyRates.first.rate}/unit) are used.',
+          'You used more than 50 units, so the lifeline rate doesn\'t apply. Billing starts at the 1st slab rate (৳${_fmt(plan.energyRates.first.rate)}/unit) and goes up slab by slab.',
         );
         notesBn.add(
           'মাসে ৫০ ইউনিটের বেশি খরচ হয়েছে, তাই লাইফলাইন রেট পাবেন না। প্রথম ইউনিট থেকেই ১ম ধাপের রেট (৳${_fmt(plan.energyRates.first.rate, bn: true)}/ইউনিট) ধরে, ধাপে ধাপে হিসাব হয়েছে।',
         );
       }
       notes.add(
-        'Demand charge (৳${plan.demandCharge}/kW) is calculated on your sanctioned load ($loadKw kW), not on energy consumption.',
+        'Demand charge is based on your sanctioned load (${_fmt(loadKw)} kW), not the units you use: ৳${_fmt(plan.demandCharge)} per kW.',
       );
       notesBn.add(
         'ডিমান্ড চার্জ কত ইউনিট খরচ হলো তার ওপর নয়, আপনার অনুমোদিত লোডের (${_fmt(loadKw, bn: true)} kW) ওপর ধরা হয়: প্রতি kW ৳${_fmt(plan.demandCharge, bn: true)}।',
@@ -324,7 +324,7 @@ class ElectricityBillCalculator {
         notesBn.add('বাণিজ্যিক সংযোগে সব ইউনিট একই রেটে: প্রতি ইউনিট ৳${_fmt(flat, bn: true)}।');
       }
       notes.add(
-        'Commercial demand charge is ৳${_fmt(plan.demandCharge)}/kW/month on sanctioned load ($loadKw kW).',
+        'Demand charge is ৳${_fmt(plan.demandCharge)} per kW a month on your sanctioned load (${_fmt(loadKw)} kW).',
       );
       notesBn.add(
         'ডিমান্ড চার্জ অনুমোদিত লোডের (${_fmt(loadKw, bn: true)} kW) ওপর, প্রতি kW মাসে ৳${_fmt(plan.demandCharge, bn: true)}।',
@@ -334,7 +334,7 @@ class ElectricityBillCalculator {
       notes.add('Subsidized agricultural energy rate is ৳${_fmt(rate)}/unit.');
       notesBn.add('সেচ ও কৃষি পাম্পের জন্য সরকারি ভর্তুকির রেট: প্রতি ইউনিট ৳${_fmt(rate, bn: true)}।');
       notes.add(
-        'Irrigation demand charge is ৳${_fmt(plan.demandCharge)}/kW/month on sanctioned load ($loadKw kW).',
+        'Demand charge is ৳${_fmt(plan.demandCharge)} per kW a month on your sanctioned load (${_fmt(loadKw)} kW).',
       );
       notesBn.add(
         'ডিমান্ড চার্জ অনুমোদিত লোডের (${_fmt(loadKw, bn: true)} kW) ওপর, প্রতি kW মাসে ৳${_fmt(plan.demandCharge, bn: true)}।',

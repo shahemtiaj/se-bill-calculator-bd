@@ -13,7 +13,7 @@ class DisclaimerScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(locale.isBangla ? 'দায়মুক্তি ও তথ্যের উৎস' : 'Disclaimer & Source'),
+        title: Text(locale.isBangla ? 'দায়মুক্তি ও তথ্যের উৎস' : 'Sources & disclaimer'),
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -45,7 +45,7 @@ class DisclaimerScreen extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        locale.isBangla ? 'এটি সরকারি অ্যাপ নয়' : 'Independent App Notice',
+                        locale.isBangla ? 'এটি সরকারি অ্যাপ নয়' : 'Not a government app',
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -59,14 +59,14 @@ class DisclaimerScreen extends StatelessWidget {
                 Text(
                   locale.isBangla
                       ? 'SE Bill Calculator BD স্বাধীনভাবে বানানো একটি অ্যাপ, শুধু আনুমানিক বিল দেখায়। এটি বাংলাদেশ সরকার, বিইআরসি, ডেসকো, ডিপিডিসি, বিপিডিবি, পল্লী বিদ্যুৎ, নেসকো, ওজোপাডিকো বা অন্য কোনো বিদ্যুৎ কোম্পানির অফিসিয়াল বা অনুমোদিত অ্যাপ নয়।'
-                      : 'SE Bill Calculator BD is an independent utility estimation app. It is not affiliated with, endorsed by, or an official application of the Government of Bangladesh, Bangladesh Energy Regulatory Commission (BERC), DESCO, DPDC, BPDB, BREB/Palli Bidyut, NESCO, WZPDCL, or any other government or electricity distribution entity.',
+                      : 'SE Bill Calculator BD is an independent app that estimates electricity bills. It is not made, approved or run by the Government of Bangladesh, BERC, DESCO, DPDC, BPDB, Palli Bidyut (BREB), NESCO, WZPDCL or any other electricity company.',
                   style: const TextStyle(fontSize: 14, height: 1.55, fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 10),
                 Text(
                   locale.isBangla
                       ? 'রেটগুলো সরকারের প্রকাশ করা তথ্য থেকে নেওয়া। তবু আপনার আসল বিল মিটার রিডিং, ডিমান্ড চার্জ, ভ্যাট, ছাড়, বকেয়া, মিটারের চার্জ আর আপনার বিদ্যুৎ কোম্পানির নিয়মের কারণে কিছুটা আলাদা হতে পারে।'
-                      : 'While the tariff structure is based on publicly available regulatory publications, actual electricity bills may vary due to sanctioned load adjustments, meter rents, minimum charges, power factor surcharges, rebates, late payment fees, arrears, and individual distribution authority policies.',
+                      : 'The rates come from public BERC notices, but your real bill can still differ: load changes, meter rent, minimum charges, power factor penalties, rebates, late fees, dues and company rules all play a part. Your company\'s bill is the final word.',
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.5,
@@ -108,7 +108,7 @@ class DisclaimerScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            locale.isBangla ? 'ট্যারিফ তথ্যের সরকারি উৎস' : 'Government Tariff Sources',
+                            locale.isBangla ? 'ট্যারিফ তথ্যের সরকারি উৎস' : 'Official rate sources',
                             style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                           ),
                           Text(
@@ -129,7 +129,7 @@ class DisclaimerScreen extends StatelessWidget {
                 Text(
                   locale.isBangla
                       ? 'এই অ্যাপের রেটগুলো সরকার ও বিইআরসির প্রকাশ করা তথ্য থেকে নেওয়া। নিজে মিলিয়ে দেখতে চাইলে নিচের সরকারি লিংকগুলো খুলুন।'
-                      : 'Electricity tariff information used in this app is prepared based on relevant public information published by government and regulatory authorities. To verify original information, please refer to the official sources below.',
+                      : 'The rates in this app are taken from notices published by the government and BERC. You can check the originals here:',
                   style: const TextStyle(fontSize: 13, height: 1.5),
                 ),
                 const SizedBox(height: 16),
@@ -140,7 +140,7 @@ class DisclaimerScreen extends StatelessWidget {
                 Text(
                   locale.isBangla
                       ? 'বিদ্যুৎ বিভাগের ওয়েবসাইট:'
-                      : 'Official Government Source — Power Division:',
+                      : 'Power Division (Government of Bangladesh):',
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -152,7 +152,7 @@ class DisclaimerScreen extends StatelessWidget {
                     label: Text(
                       locale.isBangla
                           ? 'বিদ্যুৎ বিভাগের গেজেট পেজ খুলুন'
-                          : 'View Power Division Page',
+                          : 'Open the Power Division page',
                     ),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -181,7 +181,7 @@ class DisclaimerScreen extends StatelessWidget {
                 Text(
                   locale.isBangla
                       ? 'বাংলাদেশ এনার্জি রেগুলেটরি কমিশন (বিইআরসি) এর নোটিশ:'
-                      : 'Bangladesh Energy Regulatory Commission (BERC) — Official Notices:',
+                      : 'Bangladesh Energy Regulatory Commission (BERC):',
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -193,7 +193,7 @@ class DisclaimerScreen extends StatelessWidget {
                     label: Text(
                       locale.isBangla
                           ? 'বিইআরসির নোটিশগুলো খুলুন'
-                          : 'Official BERC Notices Portal',
+                          : 'Open BERC notices',
                     ),
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -236,14 +236,14 @@ class DisclaimerScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  locale.isBangla ? 'হিসাব নিয়ে কিছু কথা' : 'Calculation Transparency',
+                  locale.isBangla ? 'হিসাব নিয়ে কিছু কথা' : 'About these numbers',
                   style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 10),
                 Text(
                   locale.isBangla
                       ? '• নিজের বিদ্যুৎ খরচ সহজে বোঝার জন্যই এই অ্যাপ বানানো।\n• এখান থেকে বিল দেওয়া বা কোনো টাকা-পয়সার লেনদেন করা যায় না।\n• বিদ্যুতের রেট বদলালে অ্যাপও আপডেট করা হবে।'
-                      : '• This tool is designed strictly for educational and estimation purposes to help consumers understand their electricity consumption.\n• No payments, billing transactions, banking, or financial services are conducted through this application.\n• Whenever BERC revises official tariffs, the app configuration is updated accordingly.',
+                      : '• The app is here to help you understand your electricity use and bill.\n• You can\'t pay bills or make any payment through it.\n• When BERC changes the rates, the app gets an update.',
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.6,

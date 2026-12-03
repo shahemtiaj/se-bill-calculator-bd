@@ -1,1 +1,1 @@
-Calculate Bangladesh residential, commercial and irrigation electricity bills.
+Type your units, see your electricity bill. New BERC rates, works offline.

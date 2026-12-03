@@ -42,14 +42,14 @@ Free, no ads, no sign-up. The Play Store build can be a version behind this repo
 
 <table>
   <tr>
-    <td><img src="store_assets/play-store-screenshots/01-bill-estimate.png" alt="Live bill estimate"></td>
-    <td><img src="store_assets/play-store-screenshots/02-breakdown.png" alt="Bill breakdown"></td>
-    <td><img src="store_assets/play-store-screenshots/03-slabs.png" alt="Slab by slab energy charge"></td>
+    <td><img src="store_assets/play-store-screenshots/bn/01-bill-estimate.png" alt="Live bill estimate"></td>
+    <td><img src="store_assets/play-store-screenshots/bn/02-breakdown.png" alt="Bill breakdown"></td>
+    <td><img src="store_assets/play-store-screenshots/bn/03-slabs.png" alt="Slab by slab energy charge"></td>
   </tr>
   <tr>
-    <td><img src="store_assets/play-store-screenshots/04-history.png" alt="Monthly history and comparison"></td>
-    <td><img src="store_assets/play-store-screenshots/05-prepaid.png" alt="Prepaid recharge calculator"></td>
-    <td><img src="store_assets/play-store-screenshots/06-language-theme.png" alt="Bangla and English, light and dark"></td>
+    <td><img src="store_assets/play-store-screenshots/bn/04-history.png" alt="Monthly history and comparison"></td>
+    <td><img src="store_assets/play-store-screenshots/bn/05-prepaid.png" alt="Prepaid recharge calculator"></td>
+    <td><img src="store_assets/play-store-screenshots/bn/06-language-theme.png" alt="Bangla and English, light and dark"></td>
   </tr>
 </table>
 
@@ -89,7 +89,7 @@ Free, no ads, no sign-up. The Play Store build can be a version behind this repo
   <tr>
     <td valign="top">
       <h4>Bangla first</h4>
-      Natural Bangla throughout with Bangla numerals, a bundled Hind Siliguri font, and a one-tap switch to English.
+      Natural Bangla throughout with Bangla numerals and a one-tap switch to English. Bundled fonts: Hind Siliguri for Bangla, Poppins for English.
     </td>
     <td valign="top">
       <h4>Private and offline</h4>
@@ -175,7 +175,7 @@ store_assets/        Play Store listing text, screenshots, graphics, privacy pol
 
 ## Privacy
 
-The app collects no personal data, has no ads or analytics, and needs no account. Saved bills and settings are stored only on your phone. Read the full [privacy policy](privacy_policy.html).
+The app collects no personal data, has no ads or analytics, and needs no account. Saved bills and settings are stored only on your phone. Read the full [privacy policy](https://shahemtiaj.github.io/se-bill-calculator-bd/privacy-policy/).
 
 ## Disclaimer
 
@@ -185,6 +185,6 @@ SE Bill Calculator BD is an independent app. It is not affiliated with or endors
 
 Made by **[Shah Emtiaj](https://shahemtiaj.com)** · [GitHub](https://github.com/shahemtiaj)
 
-Bangla font: [Hind Siliguri](https://fonts.google.com/specimen/Hind+Siliguri) by Indian Type Foundry, [SIL Open Font License 1.1](assets/fonts/OFL.txt).
+Fonts: [Hind Siliguri](https://fonts.google.com/specimen/Hind+Siliguri) by Indian Type Foundry ([OFL 1.1](assets/fonts/OFL.txt)) and [Poppins](https://fonts.google.com/specimen/Poppins) by Indian Type Foundry ([OFL 1.1](assets/fonts/OFL-Poppins.txt)).
 
 <sub>© 2026 Shah Emtiaj. All rights reserved. Google Play and the Google Play logo are trademarks of Google LLC.</sub>

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/constants/app_colors.dart';
 import '../../core/localization/app_locale.dart';
 import '../../core/theme/app_palette.dart';
@@ -61,9 +62,7 @@ class _PrepaidRechargeScreenState extends State<PrepaidRechargeScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(locale.tr('prepaid_recharge_tool')),
-      ),
+      appBar: AppBar(title: Text(locale.tr('prepaid_recharge_tool'))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Column(
@@ -78,20 +77,12 @@ class _PrepaidRechargeScreenState extends State<PrepaidRechargeScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(
-                    Icons.bolt_rounded,
-                    color: AppColors.primary,
-                    size: 24,
-                  ),
+                  const Icon(Icons.bolt_rounded, color: AppColors.primary, size: 24),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       locale.tr('prepaid_recharge_prompt'),
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
-                      ),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.primary),
                     ),
                   ),
                 ],
@@ -105,21 +96,12 @@ class _PrepaidRechargeScreenState extends State<PrepaidRechargeScreen> {
               decoration: BoxDecoration(
                 color: isDark ? AppColors.darkSurface : Colors.white,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                  width: 1,
-                ),
+                border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder, width: 1),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    locale.tr('recharge_amount'),
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  Text(locale.tr('recharge_amount'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
                   TextField(
                     controller: _amountController,
@@ -127,7 +109,7 @@ class _PrepaidRechargeScreenState extends State<PrepaidRechargeScreen> {
                     decoration: InputDecoration(
                       prefixIcon: const Icon(Icons.payments_outlined, color: AppColors.primary),
                       hintText: locale.formatDigits('1000'),
-                      suffixText: 'BDT',
+                      suffixText: locale.isBangla ? 'টাকা' : 'Tk',
                     ),
                     onChanged: (_) => _recalculate(),
                   ),
@@ -146,13 +128,7 @@ class _PrepaidRechargeScreenState extends State<PrepaidRechargeScreen> {
                     }).toList(),
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    locale.tr('sanctioned_load'),
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  Text(locale.tr('sanctioned_load'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
                   TextField(
                     controller: _loadController,
@@ -166,29 +142,28 @@ class _PrepaidRechargeScreenState extends State<PrepaidRechargeScreen> {
                   ),
                   const SizedBox(height: 16),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            locale.isBangla ? 'এ মাসের প্রথম রিচার্জ?' : 'First recharge of month?',
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              locale.isBangla ? 'এ মাসের প্রথম রিচার্জ?' : 'First recharge this month?',
+                              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                             ),
-                          ),
-                          Text(
-                            locale.isBangla
-                                ? 'তাহলে ডিমান্ড চার্জ ও মিটার ভাড়া কেটে নেবে'
-                                : 'Fixed monthly charges apply',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                            Text(
+                              locale.isBangla
+                                  ? 'তাহলে ডিমান্ড চার্জ ও মিটার ভাড়া কেটে নেবে'
+                                  : 'Demand charge and meter rent are taken first',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
+                      const SizedBox(width: 8),
                       Switch(
                         value: _isFirstRecharge,
                         onChanged: (val) {
@@ -217,29 +192,19 @@ class _PrepaidRechargeScreenState extends State<PrepaidRechargeScreen> {
                   children: [
                     Text(
                       locale.tr('usable_energy_value'),
-                      style: const TextStyle(
-                        color: Colors.white70,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: const TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w500),
                     ),
                     const SizedBox(height: 6),
                     AnimatedMoneyText(
                       value: _result!.usableEnergyValue,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 34,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: const TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '≈ ${locale.formatUnits(_result!.estimatedUnits)} (${locale.tr('approx_units_receive')})',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      locale.isBangla
+                          ? 'আনুমানিক ${locale.formatUnits(_result!.estimatedUnits)} পাবেন'
+                          : 'About ${locale.formatUnits(_result!.estimatedUnits)}',
+                      style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
@@ -252,24 +217,18 @@ class _PrepaidRechargeScreenState extends State<PrepaidRechargeScreen> {
                 decoration: BoxDecoration(
                   color: isDark ? AppColors.darkSurface : Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                    width: 1,
-                  ),
+                  border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder, width: 1),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      locale.isBangla ? 'কোথায় কত টাকা কাটল' : 'Deductions & Rebate Breakdown',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      locale.isBangla ? 'কোথায় কত টাকা কাটল' : 'Where your money goes',
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(height: 14),
                     _row(
-                      title: locale.isBangla ? 'রিচার্জের পরিমাণ' : 'Recharge Amount',
+                      title: locale.isBangla ? 'রিচার্জের পরিমাণ' : 'You recharge',
                       value: locale.formatCurrency(_result!.rechargeAmount),
                       isDark: isDark,
                     ),
@@ -326,11 +285,7 @@ class _PrepaidRechargeScreenState extends State<PrepaidRechargeScreen> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(
-                      Icons.warning_amber_rounded,
-                      color: AppColors.warning,
-                      size: 20,
-                    ),
+                    const Icon(Icons.warning_amber_rounded, color: AppColors.warning, size: 20),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -364,16 +319,19 @@ class _PrepaidRechargeScreenState extends State<PrepaidRechargeScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: isBold ? FontWeight.w700 : FontWeight.w500,
-              color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+          Expanded(
+            child: Text(
+              title,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: isBold ? FontWeight.w700 : FontWeight.w500,
+                color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+              ),
             ),
           ),
+          const SizedBox(width: 12),
           Text(
             value,
             style: TextStyle(

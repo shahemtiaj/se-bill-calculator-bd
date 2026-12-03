@@ -81,7 +81,7 @@ class HistoryScreenState extends State<HistoryScreen> {
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
-            child: Text(locale.isBangla ? 'মুছে ফেলুন' : 'Delete All'),
+            child: Text(locale.isBangla ? 'মুছে ফেলুন' : 'Delete all'),
           ),
         ],
       ),

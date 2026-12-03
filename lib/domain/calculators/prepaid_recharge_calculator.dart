@@ -95,7 +95,7 @@ class PrepaidRechargeCalculator {
 
     final isResidential = plan.category == TariffCategory.ltA_Residential;
     final notes = <String>[
-      'Fixed charges (Meter rent: ৳${meterRent.toStringAsFixed(2)}, Demand charge: ৳${demandCharge.toStringAsFixed(2)}) are deducted automatically on your first recharge of the billing month.',
+      'Your first recharge of the month pays the meter rent (৳${_fmt(meterRent)}) and demand charge (৳${_fmt(demandCharge)}) first.',
       'A 0.5% prepaid rebate is added to your net energy balance.',
       if (isResidential)
         'Important Lifeline Rule: If monthly consumption exceeds 50 units, the prepaid meter will retroactively adjust earlier units from the lifeline rate (৳${_fmt(plan.lifelineSlab?.rate ?? 0)}) to the regular first slab rate (৳${_fmt(plan.energyRates.isNotEmpty ? plan.energyRates.first.rate : 0)}).',

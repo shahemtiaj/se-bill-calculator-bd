@@ -28,6 +28,13 @@ Future<void> _loadFonts() async {
   }
   await hind.load();
 
+  final poppins = FontLoader('Poppins');
+  for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+    final bytes = File('assets/fonts/Poppins-$w.ttf').readAsBytesSync();
+    poppins.addFont(Future.value(ByteData.view(bytes.buffer)));
+  }
+  await poppins.load();
+
   final root = Platform.environment['FLUTTER_ROOT'] ?? '${Platform.environment['HOME']}/development/flutter';
   final icons = File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
   if (icons.existsSync()) {

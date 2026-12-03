@@ -19,7 +19,7 @@ class UrlLauncherHelper {
       if (!launched && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Could not open link: $urlString'),
+            content: Text('Couldn\'t open $urlString'),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -29,13 +29,34 @@ class UrlLauncherHelper {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error opening link: $e'),
+            content: Text('Couldn\'t open $urlString'),
             behavior: SnackBarBehavior.floating,
           ),
         );
       }
       return false;
     }
+  }
+
+  static const String privacyPolicyUrl = 'https://shahemtiaj.github.io/se-bill-calculator-bd/privacy-policy/';
+  static const String sourceCodeUrl = 'https://github.com/shahemtiaj/se-bill-calculator-bd';
+  static const String developerWebsiteUrl = 'https://shahemtiaj.com/';
+  static const String playStoreUrl = 'https://play.google.com/store/apps/details?id=com.se.billcalculatorbd';
+  static const String supportEmail = 'shahemtiajahmed@gmail.com';
+
+  static Future<bool> openPrivacyPolicy(BuildContext context) => openUrl(context, privacyPolicyUrl);
+  static Future<bool> openSourceCode(BuildContext context) => openUrl(context, sourceCodeUrl);
+  static Future<bool> openDeveloperWebsite(BuildContext context) => openUrl(context, developerWebsiteUrl);
+  static Future<bool> openPlayStore(BuildContext context) => openUrl(context, playStoreUrl);
+
+  /// Opens the mail app with the support address and a subject line filled in.
+  static Future<bool> emailSupport(BuildContext context, {String subject = 'SE Bill Calculator BD'}) {
+    final uri = Uri(
+      scheme: 'mailto',
+      path: supportEmail,
+      query: 'subject=${Uri.encodeComponent(subject)}',
+    );
+    return openUrl(context, uri.toString());
   }
 
   static const String powerDivisionUrl =

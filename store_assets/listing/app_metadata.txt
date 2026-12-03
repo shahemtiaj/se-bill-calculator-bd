@@ -9,7 +9,7 @@ Package Name / Application ID:
 com.se.billcalculatorbd
 
 Version:
-1.2.0+4 (versionName: 1.2.0, versionCode: 4)
+1.3.0+5 (versionName: 1.3.0, versionCode: 5)
 
 Default Language:
 Bengali (Bangladesh) - bn-BD
@@ -67,6 +67,6 @@ Developer Contact Information (Placeholders for Google Play Console):
 - Developer Name: Shah Emtiaj
 - Support Email: shahemtiajahmed@gmail.com
 - Developer Website: https://shahemtiaj.com/
-- Privacy Policy URL: https://sebillcalculator.blogspot.com/p/privacy-policy-se-bill-calculator-bd.html
+- Privacy Policy URL: https://shahemtiaj.github.io/se-bill-calculator-bd/privacy-policy/
 - Copyright: © 2026 Shah Emtiaj
 - Developer Credit: Built with ❤️ by Shah Emtiaj

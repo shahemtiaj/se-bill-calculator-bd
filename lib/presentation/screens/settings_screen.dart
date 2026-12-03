@@ -40,8 +40,8 @@ class SettingsScreen extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 locale.isBangla
-                    ? '• কোনো তথ্য নেওয়া হয় না\n• পুরোপুরি অফলাইনে চলে\n• আপনার হিসাব ফোনের বাইরে যায় না\n• অ্যাকাউন্ট বা রেজিস্ট্রেশন লাগে না'
-                    : '• Zero server tracking\n• 100% offline & secure\n• No personal data leaves your device\n• No sign-up or registration required',
+                    ? '• কোনো অ্যাকাউন্ট লাগে না, বিজ্ঞাপন নেই\n• অ্যাপে ইন্টারনেটের অনুমতিই নেই\n• ইতিহাস মুছতে চাইলে ইতিহাস পাতা থেকে মুছে দিন, বা অ্যাপ আনইনস্টল করুন\n• প্রশ্ন থাকলে: ${UrlLauncherHelper.supportEmail}'
+                    : '• No account, no ads, no tracking\n• The app has no internet permission at all\n• To delete your history, clear it on the History tab or uninstall the app\n• Questions: ${UrlLauncherHelper.supportEmail}',
                 style: TextStyle(
                   fontSize: 13,
                   height: 1.5,
@@ -55,6 +55,13 @@ class SettingsScreen extends StatelessWidget {
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: Text(locale.tr('close')),
+          ),
+          FilledButton.tonal(
+            onPressed: () {
+              Navigator.pop(ctx);
+              UrlLauncherHelper.openPrivacyPolicy(context);
+            },
+            child: Text(locale.isBangla ? 'পুরো নীতি পড়ুন' : 'Read full policy'),
           ),
         ],
       ),
@@ -151,8 +158,8 @@ class SettingsScreen extends StatelessWidget {
                     children: [
                       AppListRow(
                         icon: Icons.info_outline_rounded,
-                        title: bn ? 'রেটের সরকারি উৎস ও দায়মুক্তি' : 'Government Source & Disclaimer',
-                        subtitle: bn ? 'এটি সরকারি অ্যাপ নয় · বিইআরসির লিংক' : 'Independent app notice & BERC links',
+                        title: bn ? 'রেটের সরকারি উৎস ও দায়মুক্তি' : 'Rate sources & disclaimer',
+                        subtitle: bn ? 'এটি সরকারি অ্যাপ নয় · বিইআরসির লিংক' : 'Not a government app · BERC links',
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(builder: (_) => const DisclaimerScreen()),
@@ -161,8 +168,8 @@ class SettingsScreen extends StatelessWidget {
                       const AppRowDivider(),
                       AppListRow(
                         icon: Icons.corporate_fare_rounded,
-                        title: bn ? 'অ্যাপ সম্পর্কে' : 'About App & Terms',
-                        subtitle: bn ? 'সংস্করণ ও নির্মাতার তথ্য' : 'Non-affiliation & version details',
+                        title: bn ? 'অ্যাপ সম্পর্কে' : 'About',
+                        subtitle: bn ? 'সংস্করণ, যোগাযোগ ও সোর্স কোড' : 'Version, contact and source code',
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(builder: (_) => const AboutScreen()),
@@ -172,7 +179,7 @@ class SettingsScreen extends StatelessWidget {
                       AppListRow(
                         icon: Icons.security_rounded,
                         title: locale.tr('privacy_policy_title'),
-                        subtitle: bn ? 'পুরো অফলাইন, কোনো তথ্য নেওয়া হয় না' : '100% offline, zero data tracking',
+                        subtitle: bn ? 'কোনো তথ্য নেওয়া হয় না, ইন্টারনেট লাগে না' : 'Nothing collected · works offline',
                         onTap: () => _showPrivacyPolicyDialog(context, locale, isDark),
                       ),
                       const AppRowDivider(),
@@ -220,7 +227,7 @@ class SettingsScreen extends StatelessWidget {
                       Text(
                         bn
                             ? 'কোনো সরকারি সংস্থা বা বিদ্যুৎ কোম্পানির সাথে এই অ্যাপের সম্পর্ক নেই।'
-                            : 'Not affiliated with or endorsed by any government entity.',
+                            : 'Not an official app of the government or any electricity company.',
                         style: TextStyle(fontSize: 12, height: 1.4, color: p.muted),
                       ),
                       const SizedBox(height: 12),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/constants/app_colors.dart';
 import '../../core/localization/app_locale.dart';
 import '../../data/models/appliance.dart';
@@ -32,11 +33,7 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
     final units = _totalMonthlyUnits;
     if (units <= 0) return 0.0;
     final plan = TariffRepository.defaultResidentialTariff;
-    final input = BillCalculationInput(
-      units: units,
-      sanctionedLoadKw: 2.0,
-      tariffPlan: plan,
-    );
+    final input = BillCalculationInput(units: units, sanctionedLoadKw: 2.0, tariffPlan: plan);
     return ElectricityBillCalculator.instance.calculate(input).estimatedTotal;
   }
 
@@ -58,18 +55,13 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
               TextField(
                 controller: wattageCtrl,
                 keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: locale.tr('wattage'),
-                  suffixText: 'W',
-                ),
+                decoration: InputDecoration(labelText: locale.tr('wattage'), suffixText: 'W'),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: qtyCtrl,
                 keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: locale.tr('quantity'),
-                ),
+                decoration: InputDecoration(labelText: locale.tr('quantity')),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -93,10 +85,7 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
           ),
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(locale.isBangla ? 'বাতিল' : 'Cancel'),
-          ),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(locale.isBangla ? 'বাতিল' : 'Cancel')),
           FilledButton(
             onPressed: () {
               final w = double.tryParse(AppLocaleController.toEnglishDigits(wattageCtrl.text)) ?? item.wattage;
@@ -137,7 +126,7 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
               TextField(
                 controller: nameCtrl,
                 decoration: InputDecoration(
-                  labelText: locale.isBangla ? 'যন্ত্রের নাম' : 'Appliance Name',
+                  labelText: locale.isBangla ? 'যন্ত্রের নাম' : 'Appliance name',
                   hintText: locale.isBangla ? 'যেমন: ওয়াটার হিটার' : 'e.g. Water Heater',
                 ),
               ),
@@ -145,18 +134,13 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
               TextField(
                 controller: wattageCtrl,
                 keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: locale.tr('wattage'),
-                  suffixText: 'W',
-                ),
+                decoration: InputDecoration(labelText: locale.tr('wattage'), suffixText: 'W'),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: qtyCtrl,
                 keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: locale.tr('quantity'),
-                ),
+                decoration: InputDecoration(labelText: locale.tr('quantity')),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -171,10 +155,7 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
           ),
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(locale.isBangla ? 'বাতিল' : 'Cancel'),
-          ),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(locale.isBangla ? 'বাতিল' : 'Cancel')),
           FilledButton(
             onPressed: () {
               final name = nameCtrl.text.trim();
@@ -209,11 +190,7 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
   void _calculateBillFromAppliances() {
     final units = _totalMonthlyUnits;
     final plan = TariffRepository.defaultResidentialTariff;
-    final input = BillCalculationInput(
-      units: units,
-      sanctionedLoadKw: 2.0,
-      tariffPlan: plan,
-    );
+    final input = BillCalculationInput(units: units, sanctionedLoadKw: 2.0, tariffPlan: plan);
     final result = ElectricityBillCalculator.instance.calculate(input);
 
     Navigator.push(
@@ -248,10 +225,7 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  locale.tr('appliances_title'),
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                ),
+                Text(locale.tr('appliances_title'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(
                   locale.tr('appliances_subtitle'),
@@ -284,16 +258,9 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
             decoration: BoxDecoration(
               color: isDark ? AppColors.darkSurface : Colors.white,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-              border: Border.all(
-                color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                width: 1,
-              ),
+              border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.lightBorder, width: 1),
               boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withAlpha(isDark ? 50 : 15),
-                  blurRadius: 16,
-                  offset: const Offset(0, -4),
-                ),
+                BoxShadow(color: Colors.black.withAlpha(isDark ? 50 : 15), blurRadius: 16, offset: const Offset(0, -4)),
               ],
             ),
             child: SafeArea(
@@ -334,11 +301,7 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
                           const SizedBox(height: 2),
                           Text(
                             locale.formatCurrency(_estimatedBill),
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.primary,
-                            ),
+                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.primary),
                           ),
                         ],
                       ),
@@ -388,24 +351,28 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        locale.isBangla ? item.nameBn : item.name,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: item.isEnabled
-                              ? (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary)
-                              : (isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary),
+                      Expanded(
+                        child: Text(
+                          locale.isBangla ? item.nameBn : item.name,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: item.isEnabled
+                                ? (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary)
+                                : (isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary),
+                          ),
                         ),
                       ),
+                      const SizedBox(width: 6),
                       const Icon(Icons.edit_outlined, size: 16, color: AppColors.primary),
                     ],
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${locale.formatDigits(item.quantity.toString())}টি • ${locale.formatDigits(item.wattage.toStringAsFixed(0))}W • ${locale.formatDigits(item.hoursPerDay.toStringAsFixed(1))}h/day',
+                    locale.isBangla
+                        ? '${locale.formatDigits(item.quantity.toString())}টি • ${locale.formatDigits(item.wattage.toStringAsFixed(0))} ওয়াট • দিনে ${locale.formatDigits(_hours(item.hoursPerDay))} ঘণ্টা'
+                        : '${item.quantity} × ${item.wattage.toStringAsFixed(0)} W • ${_hours(item.hoursPerDay)} h a day',
                     style: TextStyle(
                       fontSize: 12,
                       color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
@@ -424,7 +391,9 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
-                  color: item.isEnabled ? AppColors.primary : (isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary),
+                  color: item.isEnabled
+                      ? AppColors.primary
+                      : (isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary),
                 ),
               ),
               Text(
@@ -440,4 +409,7 @@ class _ApplianceScreenState extends State<ApplianceScreen> {
       ),
     );
   }
+
+  /// 8.0 → "8", 1.5 → "1.5".
+  static String _hours(double h) => h % 1 == 0 ? h.toStringAsFixed(0) : h.toStringAsFixed(1);
 }

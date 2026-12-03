@@ -17,6 +17,10 @@ Future<void> main() async {
     final text = await rootBundle.loadString('assets/fonts/OFL.txt');
     yield LicenseEntryWithLineBreaks(const ['Hind Siliguri'], text);
   });
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/fonts/OFL-Poppins.txt');
+    yield LicenseEntryWithLineBreaks(const ['Poppins'], text);
+  });
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
